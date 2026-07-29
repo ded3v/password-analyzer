@@ -1,17 +1,14 @@
-from password_analyzer import (
-    tem_caractere_especial,
-    tem_maiuscula,
-    tem_numero,
-    verificar_tamanho,
-)
+from password_analyzer import analisar_senha
 
 
 senha = "Exemplo123!"
 
-print("Tamanho adequado:", verificar_tamanho(senha))
-print("Possui maiúscula:", tem_maiuscula(senha))
-print("Possui número:", tem_numero(senha))
-print(
-    "Possui caractere especial:",
-    tem_caractere_especial(senha),
-)
+resultado = analisar_senha(senha)
+
+print("Pontuação:", resultado["pontuacao"])
+print("Classificação:", resultado["classificacao"])
+
+print("Sugestões:")
+
+for sugestao in resultado["sugestoes"]:
+    print("-", sugestao)
